@@ -44,6 +44,7 @@ public class InCallUiActivity extends AppCompatActivity {
 
         TextView tvNumber = findViewById(R.id.tvNumber);
         TextView tvSource = findViewById(R.id.tvSource);
+        TextView tvSub = findViewById(R.id.tvSub);
 
         if ("gsm".equals(source)) {
             Call call = SicnorpInCallService.getActiveCall();
@@ -55,6 +56,7 @@ public class InCallUiActivity extends AppCompatActivity {
                 tvNumber.setText("Arama");
             }
             if (tvSource != null) tvSource.setText("Telefon aramasi");
+            if (tvSub != null) tvSub.setText("Gelen sesli arama");
         } else {
             tvNumber.setText(callerName.isEmpty() ? "Arama" : callerName);
             if (tvSource != null) {
@@ -62,12 +64,28 @@ public class InCallUiActivity extends AppCompatActivity {
                 else if ("org.telegram.messenger".equals(source)) tvSource.setText("Telegram aramasi");
                 else tvSource.setText("Internet aramasi");
             }
+            if (tvSub != null) tvSub.setText("Gelen sesli arama");
         }
 
         Button btnEnd = findViewById(R.id.btnEnd);
         btnEnd.setOnClickListener(v -> {
             if ("gsm".equals(source)) SicnorpInCallService.endActiveCall();
             finish();
+        });
+
+        Button btnAccept = findViewById(R.id.btnAccept);
+        btnAccept.setOnClickListener(v -> {
+            if ("gsm".equals(source)) {
+                SicnorpInCallService.answerActiveCall();
+                finish();
+            } else {
+                Intent launch = getPackageManager().getLaunchIntentForPackage(source);
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(launch);
+                }
+                finish();
+            }
         });
 
         Button btnSnooze = findViewById(R.id.btnSnooze);
