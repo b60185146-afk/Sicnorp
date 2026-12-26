@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#0E1412">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Geri arama numarası"
+        android:textColor="#8A9A94"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/settingsNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:background="#1A2420"
+        android:hint="orn. 5551234567"
+        android:inputType="phone"
+        android:padding="12dp"
+        android:textColor="#E8F5E9"
+        android:textColorHint="#8A9A94" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bekleme süresi (saniye)"
+        android:textColor="#8A9A94"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/settingsDelay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:background="#1A2420"
+        android:hint="30"
+        android:inputType="number"
+        android:padding="12dp"
+        android:textColor="#E8F5E9"
+        android:textColorHint="#8A9A94" />
+
+    <Button
+        android:id="@+id/settingsSave"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="#25D366"
+        android:text="Kaydet"
+        android:textColor="#0E1412" />
+
+    <Button
+        android:id="@+id/settingsNotif"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1A2420"
+        android:text="Bildirim erişimini aç"
+        android:textColor="#E8F5E9" />
+</LinearLayout>
