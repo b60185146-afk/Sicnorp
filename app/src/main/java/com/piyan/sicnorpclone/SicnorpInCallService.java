@@ -1,106 +1,108 @@
 package com.piyan.sicnorpclone;
 
-import android.app.KeyguardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import android.os.Bundle;
-import android.view.WindowManager;
-import android.widget.Button;
-import android.widget.TextView;
-import android.widget.Toast;
-
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.telecom.Call;
+import android.telecom.InCallService;
+import android.telecom.TelecomManager;
+import android.util.Log;
 
-public class InCallUiActivity extends AppCompatActivity {
+import java.util.ArrayList;
+import java.util.List;
 
-    private Prefs prefs;
-    private String source = "gsm";
-    private String callerName = "";
+public class SicnorpInCallService extends InCallService {
+
+    public static final String TAG = "SicnorpInCall";
+    private static SicnorpInCallService instance;
+    private final List<Call> calls = new ArrayList<>();
+
+    private final Call.Callback callback = new Call.Callback() {
+        @Override
+        public void onStateChanged(Call call, int state) {
+            updateUi();
+        }
+    };
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_incall);
+    public void onCreate() {
+        super.onCreate();
+        instance = this;
+    }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            setShowWhenLocked(true);
-            setTurnScreenOn(true);
-        } else {
-            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                    | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+    @Override
+    public void onCallAdded(Call call) {
+        super.onCallAdded(call);
+        call.registerCallback(callback);
+        calls.add(call);
+        updateUi();
+    }
+
+    @Override
+    public void onCallRemoved(Call call) {
+        super.onCallRemoved(call);
+        call.unregisterCallback(callback);
+        calls.remove(call);
+        updateUi();
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        instance = null;
+    }
+
+    private void updateUi() {
+        Call active = getActiveCall();
+        if (active == null) {
+            return;
         }
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        Intent i = new Intent(this, InCallUiActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(i);
+    }
 
-        prefs = new Prefs(this);
-
-        Intent intent = getIntent();
-        if (intent != null) {
-            if (intent.hasExtra("source")) source = intent.getStringExtra("source");
-            if (intent.hasExtra("caller")) callerName = intent.getStringExtra("caller");
-        }
-
-        TextView tvNumber = findViewById(R.id.tvNumber);
-        TextView tvSource = findViewById(R.id.tvSource);
-        TextView tvSub = findViewById(R.id.tvSub);
-
-        if ("gsm".equals(source)) {
-            Call call = SicnorpInCallService.getActiveCall();
-            if (call != null && call.getDetails() != null) {
-                tvNumber.setText(call.getDetails().getHandle() != null
-                        ? call.getDetails().getHandle().getSchemeSpecificPart()
-                        : "Arama");
-            } else {
-                tvNumber.setText("Arama");
+    public static Call getActiveCall() {
+        if (instance == null) return null;
+        for (Call c : instance.calls) {
+            int s = c.getState();
+            if (s == Call.STATE_ACTIVE || s == Call.STATE_RINGING
+                    || s == Call.STATE_DIALING || s == Call.STATE_HOLDING) {
+                return c;
             }
-            if (tvSource != null) tvSource.setText("Telefon aramasi");
-            if (tvSub != null) tvSub.setText("Gelen sesli arama");
-        } else {
-            tvNumber.setText(callerName.isEmpty() ? "Arama" : callerName);
-            if (tvSource != null) {
-                if ("com.whatsapp".equals(source)) tvSource.setText("WhatsApp aramasi");
-                else if ("org.telegram.messenger".equals(source)) tvSource.setText("Telegram aramasi");
-                else tvSource.setText("Internet aramasi");
-            }
-            if (tvSub != null) tvSub.setText("Gelen sesli arama");
         }
+        return null;
+    }
 
-        Button btnEnd = findViewById(R.id.btnEnd);
-        btnEnd.setOnClickListener(v -> {
-            if ("gsm".equals(source)) SicnorpInCallService.endActiveCall();
-            finish();
-        });
-
-        Button btnAccept = findViewById(R.id.btnAccept);
-        btnAccept.setOnClickListener(v -> {
-            if ("gsm".equals(source)) {
-                SicnorpInCallService.answerCall();
-                finish();
-            } else {
-                Intent launch = getPackageManager().getLaunchIntentForPackage(source);
-                if (launch != null) {
-                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(launch);
+    public static void endActiveCall() {
+        Call c = getActiveCall();
+        if (c == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            c.disconnect();
+        } else {
+            if (instance != null) {
+                TelecomManager tm = (TelecomManager) instance.getSystemService(TELECOM_SERVICE);
+                if (tm != null) {
+                    try {
+                        tm.endCall();
+                    } catch (Exception e) {
+                        Log.w(TAG, "endCall failed", e);
+                    }
                 }
-                finish();
             }
-        });
+        }
+    }
 
-        Button btnSnooze = findViewById(R.id.btnSnooze);
-        btnSnooze.setOnClickListener(v -> {
-            String number = prefs.getNumber();
-            int delay = prefs.getDelaySeconds();
-            if (number.isEmpty()) {
-                Toast.makeText(this, "Once numara kaydet", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            if ("gsm".equals(source)) SicnorpInCallService.endActiveCall();
-            RecallScheduler.schedule(this, number, delay);
-            Toast.makeText(this, "Arama " + delay + " sn sonra tekrar edilecek",
-                    Toast.LENGTH_SHORT).show();
-            finish();
-        });
+    public static void holdActiveCall() {
+        Call c = getActiveCall();
+        if (c != null) {
+            c.hold();
+        }
+    }
+
+    public static void answerCall() {
+        Call c = getActiveCall();
+        if (c != null) {
+            c.answer(0);
+        }
     }
 }
