@@ -1,6 +1,7 @@
 package com.piyan.sicnorpclone;
 
 import android.app.Notification;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.service.notification.NotificationListenerService;
@@ -28,10 +29,16 @@ public class NotificationListener extends NotificationListenerService {
 
         if (!isCall) return;
 
-        Intent i = new Intent(this, InCallUiActivity.class);
-        i.putExtra("caller", title);
-        i.putExtra("source", pkg);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        startActivity(i);
+        NotificationHelper.showCallNotification(this, title, pkg);
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent != null && "SICNORP_REJECT".equals(intent.getAction())) {
+            NotificationHelper.cancel(this);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        return super.onStartCommand(intent, flags, startId);
     }
 }
