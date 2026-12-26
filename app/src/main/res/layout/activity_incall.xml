@@ -23,14 +23,33 @@
         android:text="Arama"
         android:textColor="#FFFFFF"
         android:textSize="28sp"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/tvSub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gelen sesli arama"
+        android:textColor="#8A9A94"
+        android:textSize="15sp"
         android:layout_marginBottom="48dp" />
+
+    <Button
+        android:id="@+id/btnAccept"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#25D366"
+        android:text="Kabul et"
+        android:textColor="#0E1412"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp" />
 
     <Button
         android:id="@+id/btnSnooze"
         android:layout_width="match_parent"
         android:layout_height="64dp"
-        android:background="#25D366"
-        android:text="Ertele &amp; geri ara"
+        android:background="#F5A623"
+        android:text="Sicnorp"
         android:textColor="#0E1412"
         android:textSize="18sp"
         android:layout_marginBottom="16dp" />
