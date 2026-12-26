@@ -2,6 +2,7 @@ package com.piyan.sicnorpclone;
 
 import android.app.KeyguardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
@@ -16,6 +17,8 @@ import android.telecom.Call;
 public class InCallUiActivity extends AppCompatActivity {
 
     private Prefs prefs;
+    private String source = "gsm";
+    private String callerName = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,19 +36,37 @@ public class InCallUiActivity extends AppCompatActivity {
 
         prefs = new Prefs(this);
 
+        Intent intent = getIntent();
+        if (intent != null) {
+            if (intent.hasExtra("source")) source = intent.getStringExtra("source");
+            if (intent.hasExtra("caller")) callerName = intent.getStringExtra("caller");
+        }
+
         TextView tvNumber = findViewById(R.id.tvNumber);
-        Call call = SicnorpInCallService.getActiveCall();
-        if (call != null && call.getDetails() != null) {
-            tvNumber.setText(call.getDetails().getHandle() != null
-                    ? call.getDetails().getHandle().getSchemeSpecificPart()
-                    : "Arama");
+        TextView tvSource = findViewById(R.id.tvSource);
+
+        if ("gsm".equals(source)) {
+            Call call = SicnorpInCallService.getActiveCall();
+            if (call != null && call.getDetails() != null) {
+                tvNumber.setText(call.getDetails().getHandle() != null
+                        ? call.getDetails().getHandle().getSchemeSpecificPart()
+                        : "Arama");
+            } else {
+                tvNumber.setText("Arama");
+            }
+            if (tvSource != null) tvSource.setText("Telefon aramasi");
         } else {
-            tvNumber.setText("Arama");
+            tvNumber.setText(callerName.isEmpty() ? "Arama" : callerName);
+            if (tvSource != null) {
+                if ("com.whatsapp".equals(source)) tvSource.setText("WhatsApp aramasi");
+                else if ("org.telegram.messenger".equals(source)) tvSource.setText("Telegram aramasi");
+                else tvSource.setText("Internet aramasi");
+            }
         }
 
         Button btnEnd = findViewById(R.id.btnEnd);
         btnEnd.setOnClickListener(v -> {
-            SicnorpInCallService.endActiveCall();
+            if ("gsm".equals(source)) SicnorpInCallService.endActiveCall();
             finish();
         });
 
@@ -57,7 +78,7 @@ public class InCallUiActivity extends AppCompatActivity {
                 Toast.makeText(this, "Once numara kaydet", Toast.LENGTH_SHORT).show();
                 return;
             }
-            SicnorpInCallService.endActiveCall();
+            if ("gsm".equals(source)) SicnorpInCallService.endActiveCall();
             RecallScheduler.schedule(this, number, delay);
             Toast.makeText(this, "Arama " + delay + " sn sonra tekrar edilecek",
                     Toast.LENGTH_SHORT).show();
