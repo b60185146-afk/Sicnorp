@@ -1,44 +1,70 @@
 package com.piyan.sicnorpclone;
 
 import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Bundle;
-import android.service.notification.NotificationListenerService;
-import android.service.notification.StatusBarNotification;
+import android.os.Build;
 
-public class NotificationListener extends NotificationListenerService {
+import androidx.core.app.NotificationCompat;
 
-    @Override
-    public void onNotificationPosted(StatusBarNotification sbn) {
-        String pkg = sbn.getPackageName();
-        if (!pkg.equals("com.whatsapp") && !pkg.equals("org.telegram.messenger")) return;
+public class NotificationHelper {
 
-        Notification n = sbn.getNotification();
-        if (n == null) return;
+    public static final String CHANNEL_ID = "sicnorp_call";
+    public static final int NOTIF_ID = 4201;
 
-        Bundle extras = n.extras;
-        String title = extras.getCharSequence(Notification.EXTRA_TITLE) != null
-                ? extras.getCharSequence(Notification.EXTRA_TITLE).toString() : "";
-        String text = extras.getCharSequence(Notification.EXTRA_TEXT) != null
-                ? extras.getCharSequence(Notification.EXTRA_TEXT).toString() : "";
+    public static void showCallNotification(Context ctx, String caller, String source) {
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
 
-        String all = (title + " " + text).toLowerCase();
-        boolean isCall = all.contains("call") || all.contains("arama")
-                || all.contains("calling") || all.contains("arıyor");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel ch = new NotificationChannel(
+                    CHANNEL_ID, "Sicnorp Aramalar", NotificationManager.IMPORTANCE_HIGH);
+            ch.setDescription("Gelen arama bildirimleri");
+            nm.createNotificationChannel(ch);
+        }
 
-        if (!isCall) return;
+        Intent openUi = new Intent(ctx, InCallUiActivity.class);
+        openUi.putExtra("caller", caller);
+        openUi.putExtra("source", source);
+        openUi.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent piSicnorp = PendingIntent.getActivity(ctx, 1, openUi,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        NotificationHelper.showCallNotification(this, title, pkg);
+        Intent answer = ctx.getPackageManager().getLaunchIntentForPackage(source);
+        PendingIntent piAnswer;
+        if (answer != null) {
+            answer.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            piAnswer = PendingIntent.getActivity(ctx, 2, answer,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        } else {
+            piAnswer = piSicnorp;
+        }
+
+        Intent reject = new Intent(ctx, RejectReceiver.class);
+        reject.setAction("SICNORP_REJECT");
+        PendingIntent piReject = PendingIntent.getBroadcast(ctx, 3, reject,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        Notification n = new NotificationCompat.Builder(ctx, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.sym_action_call)
+                .setContentTitle(caller.isEmpty() ? "Arama" : caller)
+                .setContentText("Gelen sesli arama")
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_CALL)
+                .setAutoCancel(true)
+                .setContentIntent(piSicnorp)
+                .addAction(0, "REDDET", piReject)
+                .addAction(0, "SICNORP", piSicnorp)
+                .addAction(0, "CEVAPLA", piAnswer)
+                .build();
+
+        nm.notify(NOTIF_ID, n);
     }
 
-    @Override
-    public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent != null && "SICNORP_REJECT".equals(intent.getAction())) {
-            NotificationHelper.cancel(this);
-            stopSelf();
-            return START_NOT_STICKY;
-        }
-        return super.onStartCommand(intent, flags, startId);
+    public static void cancel(Context ctx) {
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        nm.cancel(NOTIF_ID);
     }
 }
