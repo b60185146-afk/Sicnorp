@@ -6,8 +6,8 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Build;
+import android.widget.RemoteViews;
 
 import androidx.core.app.NotificationCompat;
 
@@ -48,20 +48,32 @@ public class NotificationHelper {
         PendingIntent piReject = PendingIntent.getBroadcast(ctx, 3, reject,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
+        RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.notification_call);
+        rv.setTextViewText(R.id.ntvCaller, caller.isEmpty() ? "Arama" : caller);
+        rv.setTextViewText(R.id.ntvSub, sourceLabel(source));
+        rv.setOnClickPendingIntent(R.id.nbtnReject, piReject);
+        rv.setOnClickPendingIntent(R.id.nbtnSicnorp, piSicnorp);
+        rv.setOnClickPendingIntent(R.id.nbtnAnswer, piAnswer);
+
         Notification n = new NotificationCompat.Builder(ctx, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.sym_action_call)
-                .setContentTitle(caller.isEmpty() ? "Arama" : caller)
-                .setContentText("Gelen sesli arama")
+                .setCustomContentView(rv)
+                .setCustomBigContentView(rv)
+                .setStyle(new NotificationCompat.DecoratedCustomViewStyle())
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_CALL)
                 .setAutoCancel(true)
                 .setContentIntent(piSicnorp)
-                .addAction(0, "REDDET", piReject)
-                .addAction(0, "SICNORP", piSicnorp)
-                .addAction(0, "CEVAPLA", piAnswer)
                 .build();
 
         nm.notify(NOTIF_ID, n);
+    }
+
+    private static String sourceLabel(String source) {
+        if ("com.whatsapp".equals(source)) return "WhatsApp aramasi";
+        if ("org.telegram.messenger".equals(source)) return "Telegram aramasi";
+        if ("gsm".equals(source)) return "Telefon aramasi";
+        return "Internet aramasi";
     }
 
     public static void cancel(Context ctx) {
