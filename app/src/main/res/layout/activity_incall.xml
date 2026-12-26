@@ -4,8 +4,17 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="#000000"
+    android:background="#0E1412"
     android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvSource"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Telefon aramasi"
+        android:textColor="#25D366"
+        android:textSize="14sp"
+        android:layout_marginBottom="8dp" />
 
     <TextView
         android:id="@+id/tvNumber"
@@ -20,7 +29,9 @@
         android:id="@+id/btnSnooze"
         android:layout_width="match_parent"
         android:layout_height="64dp"
+        android:background="#25D366"
         android:text="Ertele &amp; geri ara"
+        android:textColor="#0E1412"
         android:textSize="18sp"
         android:layout_marginBottom="16dp" />
 
@@ -28,7 +39,9 @@
         android:id="@+id/btnEnd"
         android:layout_width="match_parent"
         android:layout_height="64dp"
+        android:background="#1A2420"
         android:text="Kapat"
+        android:textColor="#E8F5E9"
         android:textSize="18sp" />
 
 </LinearLayout>
