@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#0E1412">
+
+    <TextView
+        android:id="@+id/numberDisplay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text=""
+        android:textColor="#E8F5E9"
+        android:textSize="32sp" />
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:columnCount="3"
+        android:rowCount="5">
+
+        <Button android:id="@+id/key1" android:text="1" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/key2" android:text="2" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/key3" android:text="3" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+
+        <Button android:id="@+id/key4" android:text="4" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/key5" android:text="5" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/key6" android:text="6" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+
+        <Button android:id="@+id/key7" android:text="7" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/key8" android:text="8" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/key9" android:text="9" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+
+        <Button android:id="@+id/keyStar" android:text="*" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/key0" android:text="0" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+        <Button android:id="@+id/keyHash" android:text="#" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#E8F5E9" android:background="#1A2420" />
+
+        <Button android:id="@+id/keyDelete" android:text="⌫" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="24sp" android:textColor="#8A9A94" android:background="#0E1412" />
+        <Button android:id="@+id/keyCall" android:text="Ara" android:layout_columnWeight="1" android:layout_rowWeight="1" android:textSize="20sp" android:textColor="#0E1412" android:background="#25D366" />
+        <Button android:id="@+id/keyEmpty" android:text="" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="#0E1412" />
+    </GridLayout>
+</LinearLayout>
