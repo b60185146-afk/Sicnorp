@@ -76,7 +76,7 @@ public class InCallUiActivity extends AppCompatActivity {
         Button btnAccept = findViewById(R.id.btnAccept);
         btnAccept.setOnClickListener(v -> {
             if ("gsm".equals(source)) {
-                SicnorpInCallService.answerActiveCall();
+                SicnorpInCallService.answerCall();
                 finish();
             } else {
                 Intent launch = getPackageManager().getLaunchIntentForPackage(source);
