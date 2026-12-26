@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0E1412">
+
+    <EditText
+        android:id="@+id/contactsSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        android:background="#1A2420"
+        android:hint="Kişi ara"
+        android:padding="12dp"
+        android:textColor="#E8F5E9"
+        android:textColorHint="#8A9A94"
+        android:textSize="16sp" />
+
+    <ListView
+        android:id="@+id/contactsList"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="#1A2420"
+        android:dividerHeight="1dp" />
+</LinearLayout>
