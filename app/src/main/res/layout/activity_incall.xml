@@ -48,7 +48,7 @@
         android:id="@+id/btnSnooze"
         android:layout_width="match_parent"
         android:layout_height="64dp"
-        android:background="#F5A623"
+        android:background="#7C4DFF"
         android:text="Sicnorp"
         android:textColor="#0E1412"
         android:textSize="18sp"
