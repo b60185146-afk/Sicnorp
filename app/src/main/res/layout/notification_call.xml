@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#1A2420"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/ntvCaller"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Arama"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/ntvSub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gelen sesli arama"
+        android:textColor="#8A9A94"
+        android:textSize="13sp"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/nbtnReject"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="#D32F2F"
+            android:text="REDDET"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/nbtnSicnorp"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="#7C4DFF"
+            android:text="SICNORP"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/nbtnAnswer"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="#25D366"
+            android:text="CEVAPLA"
+            android:textColor="#0E1412"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+</LinearLayout>
