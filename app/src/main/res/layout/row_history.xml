@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_row_ripple"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <ImageView
+        android:id="@+id/rowArrow"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:src="@drawable/ic_arrow_in"
+        android:contentDescription="Yön" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/rowName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="John Pork"
+            android:textColor="@color/md_text"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/rowNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2125550147"
+            android:textColor="@color/md_text_dim"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/rowTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="2:36 PM"
+        android:textColor="@color/md_text_dim"
+        android:textSize="13sp"
+        android:layout_marginEnd="12dp" />
+
+    <ImageView
+        android:id="@+id/rowMessage"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_message"
+        android:contentDescription="Mesaj" />
+
+    <ImageView
+        android:id="@+id/rowInfo"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="14dp"
+        android:src="@drawable/ic_info"
+        android:contentDescription="Bilgi" />
+
+</LinearLayout>
