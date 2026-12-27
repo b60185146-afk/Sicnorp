@@ -28,6 +28,14 @@ public class Prefs {
         sp.edit().putInt("delay", seconds).apply();
     }
 
+    public boolean isEnabled() {
+        return sp.getBoolean("enabled", true);
+    }
+
+    public void setEnabled(boolean v) {
+        sp.edit().putBoolean("enabled", v).apply();
+    }
+
     public String getTheme() {
         return sp.getString("theme", "dark");
     }
