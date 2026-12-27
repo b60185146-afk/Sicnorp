@@ -34,7 +34,7 @@ public class HistoryActivity extends AppCompatActivity {
 
         container = findViewById(R.id.historyContainer);
 
-        Button fab = findViewById(R.id.fabDialpad);
+        View fab = findViewById(R.id.fabDialpad);
         if (fab != null) {
             fab.setOnClickListener(v -> finish());
         }
