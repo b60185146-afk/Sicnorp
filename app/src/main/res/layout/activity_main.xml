@@ -1,18 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/md_bg">
 
+    <!-- Arama çubuğu -->
+    <LinearLayout
+        android:id="@+id/searchBar"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_search"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_search"
+            android:contentDescription="Ara" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="Search"
+            android:textColor="@color/md_text_dim"
+            android:textSize="16sp" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_call_purple"
+            android:contentDescription="Ara" />
+    </LinearLayout>
+
+    <!-- Son aramalar başlığı -->
+    <TextView
+        android:id="@+id/tvRecentTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="18dp"
+        android:text="Recent calls (2)"
+        android:textColor="@color/md_text_dim"
+        android:textSize="13sp" />
+
+    <!-- Satır 1 -->
+    <LinearLayout
+        android:id="@+id/recentRow1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_row_ripple"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_history_clock"
+            android:contentDescription="Geçmiş" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="John Pork"
+                android:textColor="@color/md_accent"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2125550147"
+                android:textColor="@color/md_text_dim"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/row1Message"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_message"
+            android:contentDescription="Mesaj" />
+
+        <ImageView
+            android:id="@+id/row1Info"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="14dp"
+            android:src="@drawable/ic_info"
+            android:contentDescription="Bilgi" />
+    </LinearLayout>
+
+    <!-- Satır 2 -->
+    <LinearLayout
+        android:id="@+id/recentRow2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_row_ripple"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_history_clock"
+            android:contentDescription="Geçmiş" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="John Doe"
+                android:textColor="@color/md_accent"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2125550119"
+                android:textColor="@color/md_text_dim"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/row2Message"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_message"
+            android:contentDescription="Mesaj" />
+
+        <ImageView
+            android:id="@+id/row2Info"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="14dp"
+            android:src="@drawable/ic_info"
+            android:contentDescription="Bilgi" />
+    </LinearLayout>
+
+    <!-- Tuş takımı kartı -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_dial_panel"
         android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:padding="20dp">
+        android:paddingTop="10dp">
 
         <TextView
             android:id="@+id/tvDialedNumber"
@@ -22,19 +194,7 @@
             android:text=""
             android:textColor="@color/md_text"
             android:textSize="34sp"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="6dp" />
-
-        <TextView
-            android:id="@+id/tvDialedHint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Numara gir veya kisi sec"
-            android:textColor="@color/md_text_dim"
-            android:textSize="14sp"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="4dp" />
 
         <GridLayout
             android:layout_width="match_parent"
@@ -43,77 +203,65 @@
             android:columnCount="3"
             android:rowCount="4">
 
-            <Button android:id="@+id/key1" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="1" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/key2" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="2" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/key3" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="3" android:textColor="@color/md_text" android:textSize="26sp" />
+            <LinearLayout android:id="@+id/key1" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/md_text" android:textSize="30sp" />
+            </LinearLayout>
 
-            <Button android:id="@+id/key4" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="4" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/key5" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="5" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/key6" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="6" android:textColor="@color/md_text" android:textSize="26sp" />
+            <LinearLayout android:id="@+id/key2" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ABC" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
 
-            <Button android:id="@+id/key7" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="7" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/key8" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="8" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/key9" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="9" android:textColor="@color/md_text" android:textSize="26sp" />
+            <LinearLayout android:id="@+id/key3" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DEF" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
 
-            <Button android:id="@+id/keyStar" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="*" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/key0" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="0" android:textColor="@color/md_text" android:textSize="26sp" />
-            <Button android:id="@+id/keyHash" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_margin="6dp" android:background="@drawable/bg_key" android:text="#" android:textColor="@color/md_text" android:textSize="26sp" />
+            <LinearLayout android:id="@+id/key4" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GHI" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/key5" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="JKL" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/key6" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MNO" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/key7" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="7" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PQRS" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/key8" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="8" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TUV" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/key9" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="9" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WXYZ" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/keyStar" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:textColor="@color/md_text" android:textSize="30sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/key0" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/md_text" android:textSize="30sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+" android:textColor="@color/md_text_dim" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/keyHash" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="0dp" android:layout_rowWeight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_key" android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="#" android:textColor="@color/md_text" android:textSize="30sp" />
+            </LinearLayout>
 
         </GridLayout>
 
+        <!-- Alt satır -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="10dp">
-
-            <Button
-                android:id="@+id/btnBackspace"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="56dp"
-                android:layout_margin="6dp"
-                android:background="@drawable/bg_pill_secondary"
-                android:text="Sil"
-                android:textColor="@color/md_on_secondary"
-                android:textSize="16sp" />
-
-            <Button
-                android:id="@+id/btnCall"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="56dp"
-                android:layout_margin="6dp"
-                android:background="@drawable/bg_pill_secondary"
-                android:text="Ara"
-                android:textColor="@color/md_on_secondary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnSicnorp"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="56dp"
-                android:layout_margin="6dp"
-                android:background="@drawable/bg_pill_primary"
-                android:text="Sicnorp"
-                android:textColor="@color/md_on_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/md_surface"
-        app:menu="@menu/bottom_nav"
-        app:labelVisibilityMode="labeled"
-        app:itemIconTint="@color/md_text"
-        app:itemTextColor="@color/md_text" />
-
-</LinearLayout>
+            android:layout_width
