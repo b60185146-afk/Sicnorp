@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Material / eski renkler -->
+    <color name="md_primary">#5B3FD6</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#EDE8FB</color>
+    <color name="md_on_primary_container">#1C1B1F</color>
+    <color name="md_secondary">#6B6875</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#E8E4EF</color>
+    <color name="md_on_secondary_container">#1C1B1F</color>
+    <color name="md_error">#D93025</color>
+    <color name="md_on_error">#FFFFFF</color>
+
+    <!-- Sicnorp renkleri -->
     <color name="md_bg">#F4F2F7</color>
     <color name="md_surface">#FFFFFF</color>
     <color name="md_surface_high">#E8E4EF</color>
