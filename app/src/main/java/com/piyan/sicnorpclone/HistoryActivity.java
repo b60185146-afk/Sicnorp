@@ -84,4 +84,26 @@ public class HistoryActivity extends AppCompatActivity {
 
         ImageView msg = row.findViewById(R.id.rowMessage);
         if (msg != null) {
-            msg
+            msg.setOnClickListener(v -> openSms(number));
+        }
+
+        ImageView info = row.findViewById(R.id.rowInfo);
+        if (info != null) {
+            info.setOnClickListener(v -> dialNumber(number));
+        }
+
+        container.addView(row);
+    }
+
+    private void dialNumber(String target) {
+        Intent intent = new Intent(Intent.ACTION_DIAL);
+        intent.setData(Uri.parse("tel:" + Uri.encode(target)));
+        startActivity(intent);
+    }
+
+    private void openSms(String target) {
+        Intent intent = new Intent(Intent.ACTION_SENDTO);
+        intent.setData(Uri.parse("smsto:" + target));
+        startActivity(intent);
+    }
+}
