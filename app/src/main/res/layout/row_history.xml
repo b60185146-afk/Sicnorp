@@ -2,14 +2,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
+    android:background="?android:attr/selectableItemBackground"
     android:gravity="center_vertical"
-    android:background="@drawable/bg_row_ripple"
-    android:clickable="true"
-    android:focusable="true"
+    android:orientation="horizontal"
     android:paddingStart="20dp"
-    android:paddingEnd="20dp"
     android:paddingTop="12dp"
+    android:paddingEnd="20dp"
     android:paddingBottom="12dp">
 
     <ImageView
@@ -22,8 +20,8 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:layout_marginStart="16dp"
+        android:layout_weight="1"
         android:orientation="vertical">
 
         <TextView
@@ -47,23 +45,23 @@
         android:id="@+id/rowTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
         android:text="2:36 PM"
         android:textColor="@color/md_text_dim"
-        android:textSize="13sp"
-        android:layout_marginEnd="12dp" />
+        android:textSize="13sp" />
 
     <ImageView
         android:id="@+id/rowMessage"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:src="@drawable/ic_message"
+        android:layout_marginEnd="14dp"
+        android:src="@drawable/ic_message_purple"
         android:contentDescription="Mesaj" />
 
     <ImageView
         android:id="@+id/rowInfo"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:layout_marginStart="14dp"
         android:src="@drawable/ic_info"
         android:contentDescription="Bilgi" />
 
