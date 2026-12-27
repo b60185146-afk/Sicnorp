@@ -2,65 +2,62 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/md_bg"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:gravity="center"
-    android:background="#0E1412"
     android:padding="24dp">
 
     <TextView
-        android:id="@+id/tvSource"
-        android:layout_width="wrap_content"
+        android:id="@+id/incallName"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Telefon aramasi"
-        android:textColor="#25D366"
-        android:textSize="14sp"
-        android:layout_marginBottom="8dp" />
-
-    <TextView
-        android:id="@+id/tvNumber"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Arama"
-        android:textColor="#FFFFFF"
+        android:layout_marginTop="60dp"
+        android:gravity="center"
+        android:text="John Pork"
+        android:textColor="@color/md_text"
         android:textSize="28sp"
-        android:layout_marginBottom="4dp" />
+        android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/tvSub"
-        android:layout_width="wrap_content"
+        android:id="@+id/incallNumber"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Gelen sesli arama"
-        android:textColor="#8A9A94"
-        android:textSize="15sp"
-        android:layout_marginBottom="48dp" />
-
-    <Button
-        android:id="@+id/btnAccept"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="#25D366"
-        android:text="Kabul et"
-        android:textColor="#0E1412"
-        android:textSize="18sp"
-        android:layout_marginBottom="16dp" />
-
-    <Button
-        android:id="@+id/btnSnooze"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="#7C4DFF"
-        android:text="Sicnorp"
-        android:textColor="#0E1412"
-        android:textSize="18sp"
-        android:layout_marginBottom="16dp" />
-
-    <Button
-        android:id="@+id/btnEnd"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="#1A2420"
-        android:text="Kapat"
-        android:textColor="#E8F5E9"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="2125550147"
+        android:textColor="@color/md_text_dim"
         android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/incallStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="Calling…"
+        android:textColor="@color/md_accent"
+        android:textSize="17sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <FrameLayout
+        android:id="@+id/incallEnd"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/bg_call_red"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_call_end"
+            android:contentDescription="Kapat" />
+    </FrameLayout>
 
 </LinearLayout>
